@@ -1,0 +1,874 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eslam Mohamed — Backend Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="adbffc49c6b167c0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'neutral-30': '#47464A',
+        'neutral-40': '#5F5E61',
+        'neutral-50': '#78767A',
+        'neutral-80': '#C8C5CA',
+        'neutral-90': '#E4E1E6',
+        'neutral-95': '#F3F0F4',
+        'light-primary': '#0E7490',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#06B6D4',
+        'light-on-primary-container': '#083344',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#005E8D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0078B2',
+        'light-on-tertiary-container': '#F3F8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAFB',
+        'light-on-background': '#111827',
+        'light-surface': '#F9FAFB',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#E5E7EB',
+        'light-surface-container-high': '#D1D5DB',
+        'light-surface-container-highest': '#9CA3AF',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#D1D5DB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F9FAFB',
+        'light-inverse-primary': '#22D3EE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#22D3EE',
+        'dark-on-primary': '#0B0F19',
+        'dark-primary-container': '#06B6D4',
+        'dark-on-primary-container': '#0B0F19',
+        'dark-secondary': '#38BDF8',
+        'dark-on-secondary': '#0B0F19',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#34D399',
+        'dark-on-tertiary': '#064E3B',
+        'dark-tertiary-container': '#059669',
+        'dark-on-tertiary-container': '#1B1C1C',
+        'dark-success': '#34D399',
+        'dark-on-success': '#064E3B',
+        'dark-success-container': '#064E3B',
+        'dark-on-success-container': '#A7F3D0',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B0F19',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#0B0F19',
+        'dark-surface-dim': '#080B12',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#080B12',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#161E2E',
+        'dark-surface-container-high': '#1E293B',
+        'dark-surface-container-highest': '#283548',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-variant': '#1F2937',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#1F2937',
+        'dark-inverse-surface': '#F9FAFB',
+        'dark-inverse-on-surface': '#0B0F19',
+        'dark-inverse-primary': '#0E7490',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '6px',
+        'DEFAULT': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../portfolio-desktop/PortfolioDesktop.html" class="flex items-center gap-gutter-sm group shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+          <span class="font-headline text-title-md text-dark-on-surface">Eslam Mohamed</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant hidden sm:inline">/ Backend Engineer</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg">
+          <a href="../portfolio-desktop/PortfolioDesktop.html" class="font-label text-label-lg text-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">Home</a>
+          <a href="../projects-desktop/ProjectsDesktop.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">Projects</a>
+          <a href="../experience-desktop/ExperienceDesktop.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">Experience &amp; Certifications</a>
+          <a href="#recommendations" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">Recommendations</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="border-b border-dark-outline-variant bg-dark-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm w-fit px-3 py-1 rounded-full bg-dark-success-container text-dark-on-success-container">
+              <span class="w-2 h-2 rounded-full bg-dark-success" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Available for Senior Backend &amp; Staff Roles</span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-dark-on-surface text-balance">
+              Backend systems engineered for reliability and scale.
+            </h1>
+
+            <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              I&#39;m <strong class="font-semibold text-dark-on-surface">Eslam Mohamed</strong>, a Backend Software Engineer specializing in distributed services, high-throughput APIs, and fault-tolerant data pipelines in Go, TypeScript, and PostgreSQL.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View Projects</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-outline hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact Me</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-sm border-t border-dark-outline-variant">
+              <a href="https://github.com/eslam-mohamed" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+                <span>GitHub</span>
+              </a>
+              <a href="https://linkedin.com/in/eslam-mohamed" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:eslam.mohamed@backend.dev" class="inline-flex items-center gap-2 font-mono text-mono-md text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+                <span>eslam.mohamed@backend.dev</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Asymmetric Right Summary Card -->
+          <div class="lg:col-span-5">
+            <aside class="bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-6 flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-dark-outline-variant pb-4">
+                <span class="font-mono text-mono-md text-dark-on-surface">SYSTEMS SNAPSHOT</span>
+                <span class="font-mono text-mono-sm text-dark-primary">PROD METRICS</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">50k+ req/s</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">Peak API throughput</span>
+                </div>
+                <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">99.98%</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">Multi-region uptime</span>
+                </div>
+                <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">&lt; 18ms</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">Gateway p99 latency</span>
+                </div>
+                <div class="bg-dark-surface-container border border-dark-outline-variant rounded-lg p-4 flex flex-col gap-1">
+                  <span class="font-headline text-headline-md text-dark-on-surface tabular-nums">6+ yrs</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">Production backend</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2 pt-2">
+                <span class="font-label text-label-sm text-dark-on-surface-variant">CORE FOCUS</span>
+                <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+                  Idempotent payment workflows, event-driven Kafka architectures, PostgreSQL query tuning, and zero-downtime Kubernetes deployments.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Core Skills Section -->
+      <section id="about" class="py-section-lg border-b border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-dark-on-surface">About &amp; Engineering Approach</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Over the past six years, I have designed and operated backend platforms handling financial settlements, multi-tenant rate limiting, and high-volume telemetry ingestion.
+            </p>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              My problem-solving approach starts with failure modes: defining strict data-integrity invariants, instrumenting OpenTelemetry traces before optimizing, and choosing boring, predictable storage primitives over unnecessary complexity.
+            </p>
+            <div class="pt-gutter-sm flex flex-col gap-3">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-dark-primary mt-0.5" aria-hidden="true">verified_user</span>
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Correctness Under Load</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Idempotency keys, outbox patterns, and deterministic state machines.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-dark-primary mt-0.5" aria-hidden="true">monitoring</span>
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface">Observability-First</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant">Structured logs, SLO burn-rate alerts, and distributed tracing by default.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Skill Group 1 -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">terminal</span>
+                <h3 class="font-title text-title-md text-dark-on-surface">Languages &amp; Runtimes</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Go</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">TypeScript</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Node.js</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">SQL</span>
+              </div>
+            </div>
+
+            <!-- Skill Group 2 -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">database</span>
+                <h3 class="font-title text-title-md text-dark-on-surface">Data &amp; Messaging</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Redis</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Apache Kafka</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">ClickHouse</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">RabbitMQ</span>
+              </div>
+            </div>
+
+            <!-- Skill Group 3 -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">cloud_queue</span>
+                <h3 class="font-title text-title-md text-dark-on-surface">Cloud &amp; Infrastructure</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Kubernetes</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Docker</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">AWS</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Terraform</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">OpenTelemetry</span>
+              </div>
+            </div>
+
+            <!-- Skill Group 4 -->
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">hub</span>
+                <h3 class="font-title text-title-md text-dark-on-surface">Architecture &amp; APIs</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">gRPC</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">REST</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">Event Sourcing</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">CI/CD</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">k6 Load Testing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects Preview -->
+      <section id="projects" class="py-section-lg border-b border-dark-outline-variant bg-dark-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h2 class="font-headline text-headline-lg text-dark-on-surface">Featured Projects Preview</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">
+                Selected production systems and infrastructure tools, documented by problem constraints and architectural trade-offs.
+              </p>
+            </div>
+            <a href="../projects-desktop/ProjectsDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">View All Projects →</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Case Study 1 -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6 hover:border-dark-outline transition-colors duration-state-change ease-state-change shadow-sm">
+              <header class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-dark-primary">FINTECH INFRASTRUCTURE</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">p99: 38ms · 12k tx/s</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Distributed Idempotent Payment Ledger</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  <strong class="font-semibold text-dark-on-surface">Problem:</strong> Duplicate webhook retries and regional failovers caused double-entry drift during peak settlement windows.
+                </p>
+              </header>
+              <div class="flex flex-col gap-4">
+                <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  <strong class="font-semibold">Architecture:</strong> Designed a Go transactional outbox worker backed by Kafka partitioning, serializable PostgreSQL advisory locks, and atomic Redis idempotency keys.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Go</span>
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Kafka</span>
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">PostgreSQL</span>
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Redis</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center gap-5">
+                <a href="../projects-desktop/ProjectsDesktop.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline" data-design-text-token="label-lg">
+                  <span>Case Study</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="https://github.com/eslam-mohamed/ledger-engine" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-lg">
+                  <span>GitHub Repo</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Case Study 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6 hover:border-dark-outline transition-colors duration-state-change ease-state-change shadow-sm">
+              <header class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-mono-sm text-dark-primary">EDGE &amp; GATEWAY</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">p99: 4.2ms · 50k req/s</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Multi-Tenant Rate Limiter &amp; API Gateway</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                  <strong class="font-semibold text-dark-on-surface">Problem:</strong> Burst traffic from noisy enterprise tenants saturated shared downstream microservices.
+                </p>
+              </header>
+              <div class="flex flex-col gap-4">
+                <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  <strong class="font-semibold">Architecture:</strong> Implemented a sliding-window token bucket in Redis Lua scripts behind an Envoy external-auth gRPC filter with per-tier quota overrides.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Go</span>
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">gRPC</span>
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Redis Cluster</span>
+                  <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Envoy</span>
+                </div>
+              </div>
+              <footer class="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center gap-5">
+                <a href="../projects-desktop/ProjectsDesktop.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline" data-design-text-token="label-lg">
+                  <span>Case Study</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="https://github.com/eslam-mohamed/quota-gate" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface" data-design-text-token="label-lg">
+                  <span>GitHub Repo</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Experience & Certifications Highlight -->
+      <section class="py-section-lg border-b border-dark-outline-variant bg-dark-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h2 class="font-headline text-headline-lg text-dark-on-surface">Experience &amp; Certifications</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">
+                Recent production leadership roles and verified cloud &amp; distributed systems credentials.
+              </p>
+            </div>
+            <a href="../experience-desktop/ExperienceDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">View Full Experience &amp; Certifications →</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex flex-col gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums">2023 – PRESENT</span>
+                <h3 class="font-headline text-title-lg text-dark-on-surface">Senior Backend Engineer</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">PayFlow Financial Systems · Core Ledger</p>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Led the multi-region settlement pipeline migration in Go &amp; Kafka, cutting p99 latency by 90%.
+              </p>
+            </article>
+
+            <article class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex flex-col gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums">ISSUED MAY 2025</span>
+                <h3 class="font-headline text-title-lg text-dark-on-surface">AWS Certified Solutions Architect – Pro</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Amazon Web Services</p>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">ID: AWS-SAP-904821</span>
+            </article>
+
+            <article class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <div class="flex flex-col gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary tabular-nums">ISSUED NOV 2024</span>
+                <h3 class="font-headline text-title-lg text-dark-on-surface">Certified Kubernetes Administrator (CKA)</h3>
+                <p class="font-body text-body-sm text-dark-on-surface-variant">Cloud Native Computing Foundation</p>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">ID: LF-CKA-441209</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colleague & Lead Recommendations Section -->
+      <section id="recommendations" class="py-section-lg border-b border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h2 class="font-headline text-headline-lg text-dark-on-surface">Colleague &amp; Lead Recommendations</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant">
+                Endorsements from engineering leads and teammates I have shipped production systems with.
+              </p>
+            </div>
+
+            <!-- Prominent Add a Recommendation Button -->
+            <!-- COMPONENT: button-with-icon -->
+            <button id="open-rec-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add a Recommendation</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Recommendation 1 -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <header class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Tarek Mansour</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Staff Infrastructure Engineer · Direct Tech Lead</p>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">Oct 2025</span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Eslam redesigned our settlement ledger worker pool, cutting p99 ingestion latency from 420ms to 38ms under peak load. He is the engineer I trust most when a production incident requires calm root-cause analysis.&#34;
+                </p>
+              </div>
+            </article>
+
+            <!-- Recommendation 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <header class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Nadia Hassan</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Engineering Manager · Core Platform Team</p>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">Jul 2025</span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Working with Eslam elevated our entire backend bar. His RFCs clearly lay out failure modes and rollback paths before a single line of code is written, saving the team weeks of rework.&#34;
+                </p>
+              </div>
+            </article>
+
+            <!-- Recommendation 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <header class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">David Chen</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Senior Frontend Engineer · Cross-Team Partner</p>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">Feb 2025</span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Eslam writes APIs that frontend teams genuinely enjoy integrating with. Contracts are versioned, error payloads are consistent, and OpenAPI specs stay in sync with production behavior.&#34;
+                </p>
+              </div>
+            </article>
+
+            <!-- Recommendation 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-4 shadow-sm">
+              <header class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Omar El-Sayed</h3>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Principal SRE · Cloud Reliability</p>
+                </div>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">Nov 2024</span>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;His zero-downtime PostgreSQL migration tooling eliminated our maintenance-window outages. Eslam thinks about operability, metrics, and on-call ergonomics from day one.&#34;
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-section-lg bg-dark-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-headline text-headline-lg text-dark-on-surface">Get in Touch</h2>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Have a backend architecture challenge, a senior engineering role, or a technical question? Send a message directly—notifications route straight to my inbox.
+              </p>
+            </div>
+
+            <!-- Direct Email Copy Card -->
+            <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-xl p-5 flex flex-col gap-3">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">DIRECT EMAIL</span>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <a href="mailto:eslam.mohamed@backend.dev" class="font-mono text-mono-md text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+                  eslam.mohamed@backend.dev
+                </a>
+                <button id="copy-email-btn" type="button" aria-label="Copy email address" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change ease-state-change shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-email-label">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">SOCIAL PROFILES</span>
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="https://github.com/eslam-mohamed" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container font-label text-label-lg text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+                  <span>GitHub</span>
+                </a>
+                <a href="https://linkedin.com/in/eslam-mohamed" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container font-label text-label-lg text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-8 shadow-sm">
+              <!-- Contact Form -->
+              <form id="contact-form" class="flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                    <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Name</span>
+                    <input name="name" type="text" required placeholder="Your full name" class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                  </label>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+                    <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Email</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                      <input name="email" type="email" required placeholder="you@company.com" inputmode="email" class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                    </div>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-lg text-dark-on-surface">Inquiry Type</span>
+                  <select name="inquiryType" class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+                    <option value="Project">Project</option>
+                    <option value="Job Opportunity">Job Opportunity</option>
+                    <option value="General Question">General Question</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5 w-full">
+                  <span class="font-label text-label-lg text-dark-on-surface">Message</span>
+                  <textarea name="message" rows="4" required placeholder="Share context, timeline, or technical details..." class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
+                </label>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant">Email notification sent immediately on submit.</span>
+                  <!-- COMPONENT: button-primary -->
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Send Message</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Contact Confirmation State -->
+              <div id="contact-confirmation" class="hidden flex-col items-start gap-4 py-6">
+                <div class="w-12 h-12 rounded-full bg-dark-success-container text-dark-on-success-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h3 class="font-headline text-title-lg text-dark-on-surface">Message sent to Eslam</h3>
+                  <p class="font-body text-body-md text-dark-on-surface-variant">
+                    Your inquiry has been delivered via email notification. Expect a response within one business day.
+                  </p>
+                </div>
+                <button id="reset-contact-btn" type="button" class="px-4 py-2 rounded-lg border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:bg-dark-surface-container-high">
+                  Send Another Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-8 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-dark-on-surface-variant">© 2026 Eslam Mohamed. Backend Software Engineer.</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="../portfolio-desktop/PortfolioDesktop.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="../projects-desktop/ProjectsDesktop.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Projects</a>
+          <a href="../experience-desktop/ExperienceDesktop.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Experience &amp; Certifications</a>
+          <a href="#recommendations" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Recommendations</a>
+          <a href="#contact" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Add a Recommendation Modal -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="recommendation-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" aria-describedby="modal-standard-01-desc" class="w-full max-w-lg rounded-xl bg-dark-surface-container border border-dark-outline-variant p-6 shadow-xl backdrop:bg-dark-scrim/60 m-auto">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-dark-outline-variant">
+      <div>
+        <h2 id="modal-standard-01-title" class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Add a Recommendation</h2>
+        <p id="modal-standard-01-desc" class="font-body text-body-sm text-dark-on-surface-variant mt-1" data-design-text-token="body-sm">
+          To prevent spam, submissions are emailed to Eslam for review before going live.
+        </p>
+      </div>
+      <button id="close-rec-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="rec-form" class="py-5 flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5 w-full">
+        <span class="font-label text-label-lg text-dark-on-surface">Your Name</span>
+        <input type="text" required placeholder="e.g. Karim Abdelrahman" class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1.5 w-full">
+        <span class="font-label text-label-lg text-dark-on-surface">Role &amp; Working Relationship</span>
+        <input type="text" required placeholder="e.g. Senior Backend Engineer · Worked together at PayFlow" class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1.5 w-full">
+        <span class="font-label text-label-lg text-dark-on-surface">Work Email (for verification)</span>
+        <input type="email" required placeholder="you@company.com" class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+      </label>
+
+      <label class="flex flex-col gap-1.5 w-full">
+        <span class="font-label text-label-lg text-dark-on-surface">Recommendation</span>
+        <textarea rows="4" required placeholder="Share what it was like collaborating with Eslam..." class="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
+      </label>
+
+      <footer class="pt-4 border-t border-dark-outline-variant flex items-center justify-end gap-3">
+        <button id="cancel-rec-modal-btn" type="button" class="px-4 py-2 rounded-lg border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:bg-dark-surface-container-high">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container">
+          <span data-design-text-token="label-lg">Submit for Review</span>
+        </button>
+      </footer>
+    </form>
+
+    <div id="rec-confirmation" class="hidden py-6 flex-col gap-4">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-[24px] text-dark-success" aria-hidden="true">mark_email_read</span>
+        <h3 class="font-headline text-title-md text-dark-on-surface">Submitted for moderation</h3>
+      </div>
+      <p class="font-body text-body-md text-dark-on-surface-variant">
+        Thank you! Your recommendation has been emailed to Eslam for review and will appear on the portfolio once approved.
+      </p>
+      <div class="flex justify-end pt-2">
+        <button id="done-rec-modal-btn" type="button" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container">
+          Done
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('recommendation-modal');
+      var openBtn = document.getElementById('open-rec-modal-btn');
+      var closeBtn = document.getElementById('close-rec-modal-btn');
+      var cancelBtn = document.getElementById('cancel-rec-modal-btn');
+      var doneBtn = document.getElementById('done-rec-modal-btn');
+      var recForm = document.getElementById('rec-form');
+      var recConfirm = document.getElementById('rec-confirmation');
+
+      function resetRecModal() {
+        recForm.classList.remove('hidden');
+        recConfirm.classList.add('hidden');
+        recConfirm.classList.remove('flex');
+        recForm.reset();
+      }
+
+      if (openBtn && modal) {
+        openBtn.addEventListener('click', function () {
+          resetRecModal();
+          if (typeof modal.showModal === 'function') modal.showModal();
+        });
+      }
+      [closeBtn, cancelBtn, doneBtn].forEach(function (btn) {
+        if (btn && modal) {
+          btn.addEventListener('click', function () {
+            modal.close();
+          });
+        }
+      });
+      if (recForm) {
+        recForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          recForm.classList.add('hidden');
+          recConfirm.classList.remove('hidden');
+          recConfirm.classList.add('flex');
+        });
+      }
+
+      var contactForm = document.getElementById('contact-form');
+      var contactConfirm = document.getElementById('contact-confirmation');
+      var resetContactBtn = document.getElementById('reset-contact-btn');
+
+      if (contactForm && contactConfirm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          contactForm.classList.add('hidden');
+          contactConfirm.classList.remove('hidden');
+          contactConfirm.classList.add('flex');
+        });
+      }
+      if (resetContactBtn && contactForm && contactConfirm) {
+        resetContactBtn.addEventListener('click', function () {
+          contactForm.reset();
+          contactConfirm.classList.add('hidden');
+          contactConfirm.classList.remove('flex');
+          contactForm.classList.remove('hidden');
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('eslam.mohamed@backend.dev').catch(function () {});
+          }
+          copyLabel.textContent = 'Copied';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copy';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

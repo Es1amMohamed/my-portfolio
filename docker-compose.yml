@@ -29,10 +29,17 @@ services:
       - "8025:8025"
 
   web:
-    build: .
+    build: ./backend
+    entrypoint:
+      [
+        "sh",
+        "-c",
+        "tr -d '\\r' < /app/docker/entrypoint.sh | sh -s -- \"$@\"",
+        "--",
+      ]
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
-      - .:/app
+      - ./backend:/app
     ports:
       - "8000:8000"
     env_file:
@@ -44,11 +51,11 @@ services:
         condition: service_healthy
 
   celery_worker:
-    build: .
-    entrypoint: [] 
+    build: ./backend
+    entrypoint: []
     command: celery -A core worker --loglevel=info
     volumes:
-      - .:/app
+      - ./backend:/app
     env_file:
       - .env
     depends_on:
@@ -57,5 +64,17 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  frontend:
+    build: ./frontend
+    command: npm run dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - web
 volumes:
   postgres_data:

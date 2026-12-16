@@ -8,7 +8,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 env = environ.Env(
     DEBUG=(bool, False)
 )
-environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
+
+root_env = BASE_DIR.parent / ".env"
+local_env = BASE_DIR / ".env"
+
+if root_env.exists():
+    environ.Env.read_env(str(root_env))
+elif local_env.exists():
+    environ.Env.read_env(str(local_env))
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/

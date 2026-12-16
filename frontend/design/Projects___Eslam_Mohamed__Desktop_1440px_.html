@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Eslam Mohamed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="adbffc49c6b167c0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'neutral-30': '#47464A',
+        'neutral-40': '#5F5E61',
+        'neutral-50': '#78767A',
+        'neutral-80': '#C8C5CA',
+        'neutral-90': '#E4E1E6',
+        'neutral-95': '#F3F0F4',
+        'light-primary': '#0E7490',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#06B6D4',
+        'light-on-primary-container': '#083344',
+        'light-secondary': '#334155',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#005E8D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0078B2',
+        'light-on-tertiary-container': '#F3F8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAFB',
+        'light-on-background': '#111827',
+        'light-surface': '#F9FAFB',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F6',
+        'light-surface-container': '#E5E7EB',
+        'light-surface-container-high': '#D1D5DB',
+        'light-surface-container-highest': '#9CA3AF',
+        'light-on-surface': '#111827',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#D1D5DB',
+        'light-inverse-surface': '#111827',
+        'light-inverse-on-surface': '#F9FAFB',
+        'light-inverse-primary': '#22D3EE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#22D3EE',
+        'dark-on-primary': '#0B0F19',
+        'dark-primary-container': '#06B6D4',
+        'dark-on-primary-container': '#0B0F19',
+        'dark-secondary': '#38BDF8',
+        'dark-on-secondary': '#0B0F19',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#34D399',
+        'dark-on-tertiary': '#064E3B',
+        'dark-tertiary-container': '#059669',
+        'dark-on-tertiary-container': '#1B1C1C',
+        'dark-success': '#34D399',
+        'dark-on-success': '#064E3B',
+        'dark-success-container': '#064E3B',
+        'dark-on-success-container': '#A7F3D0',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B0F19',
+        'dark-on-background': '#F9FAFB',
+        'dark-surface': '#0B0F19',
+        'dark-surface-dim': '#080B12',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#080B12',
+        'dark-surface-container-low': '#111827',
+        'dark-surface-container': '#161E2E',
+        'dark-surface-container-high': '#1E293B',
+        'dark-surface-container-highest': '#283548',
+        'dark-on-surface': '#F9FAFB',
+        'dark-surface-variant': '#1F2937',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#1F2937',
+        'dark-inverse-surface': '#F9FAFB',
+        'dark-inverse-on-surface': '#0B0F19',
+        'dark-inverse-primary': '#0E7490',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'md': '6px',
+        'DEFAULT': '8px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Global Top Navigation -->
+    <header class="sticky top-0 z-40 bg-dark-surface-container-low border-b border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../portfolio-desktop/PortfolioDesktop.html" class="flex items-center gap-gutter-sm group shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+          <span class="font-headline text-title-md text-dark-on-surface">Eslam Mohamed</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface-variant hidden sm:inline">/ Backend Engineer</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-gutter-lg">
+          <a href="../portfolio-desktop/PortfolioDesktop.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">Home</a>
+          <a href="../projects-desktop/ProjectsDesktop.html" class="font-label text-label-lg text-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">Projects</a>
+          <a href="../experience-desktop/ExperienceDesktop.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">Experience &amp; Certifications</a>
+          <a href="../portfolio-desktop/PortfolioDesktop.html#recommendations" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">Recommendations</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="../portfolio-desktop/PortfolioDesktop.html#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Contact</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header & Filter Bar -->
+      <section class="border-b border-dark-outline-variant bg-dark-surface-container-low">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl py-section-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h1 class="font-headline text-headline-lg text-dark-on-surface">Projects &amp; Architecture Case Studies</h1>
+            <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+              Deep dives into distributed backend services, high-throughput APIs, and infrastructure tooling built for reliability at scale.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">All</button>
+            <button type="button" data-filter="apis" class="filter-pill px-4 py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">APIs &amp; Backend</button>
+            <button type="button" data-filter="architecture" class="filter-pill px-4 py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">System Architecture</button>
+            <button type="button" data-filter="integrations" class="filter-pill px-4 py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">Integrations</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Projects Grid -->
+      <section class="py-section-lg bg-dark-surface">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Project 1 -->
+          <article data-category="architecture apis" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6 hover:border-dark-outline transition-colors duration-state-change ease-state-change shadow-sm">
+            <header class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary">SYSTEM ARCHITECTURE</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">p99: 38ms · 12k tx/s</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Distributed Idempotent Payment Ledger</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                <strong class="font-semibold text-dark-on-surface">Problem:</strong> Duplicate webhook retries and regional failovers caused double-entry drift during peak settlement windows.
+              </p>
+            </header>
+            <div class="flex flex-col gap-4">
+              <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Architecture:</strong> Designed a Go transactional outbox worker backed by Kafka partitioning, serializable PostgreSQL advisory locks, and atomic Redis idempotency keys.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Go</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Kafka</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Redis</span>
+              </div>
+            </div>
+            <footer class="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="https://github.com/eslam-mohamed/ledger-engine" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="https://demo.eslammohamed.dev/ledger" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <span>Live Demo</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">deployed_code</span>
+                </a>
+              </div>
+              <button type="button" data-case-title="Distributed Idempotent Payment Ledger" data-case-metric="p99: 38ms · 12k tx/s · 0% drift" data-case-problem="Payment processor webhook retries and multi-AZ failovers introduced duplicate ledger entries under high concurrency." data-case-solution="Implemented a transactional outbox pattern in PostgreSQL paired with Kafka key-based partitioning and Redis Lua idempotency locks." data-case-tradeoffs="Chose serializable advisory locks per account shard over global 2PC to preserve horizontal write throughput." class="view-case-btn inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline">
+                <span>View Case Study</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-category="apis architecture" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6 hover:border-dark-outline transition-colors duration-state-change ease-state-change shadow-sm">
+            <header class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary">APIS &amp; BACKEND</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">p99: 4.2ms · 50k req/s</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Multi-Tenant Rate Limiter &amp; API Gateway</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                <strong class="font-semibold text-dark-on-surface">Problem:</strong> Burst traffic from noisy enterprise tenants saturated shared downstream microservices.
+              </p>
+            </header>
+            <div class="flex flex-col gap-4">
+              <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Architecture:</strong> Implemented a sliding-window token bucket in Redis Lua scripts behind an Envoy external-auth gRPC filter with per-tier quota overrides.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Go</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">gRPC</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Redis Cluster</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Envoy</span>
+              </div>
+            </div>
+            <footer class="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="https://github.com/eslam-mohamed/quota-gate" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <button type="button" data-case-title="Multi-Tenant Rate Limiter &amp; API Gateway" data-case-metric="p99: 4.2ms · 50k req/s · 99.99% SLA" data-case-problem="Sudden tenant traffic spikes exhausted connection pools across shared backend services." data-case-solution="Built an Envoy ext_authz gRPC filter backed by atomic Redis Cluster Lua sliding-window counters with dynamic tier configs." data-case-tradeoffs="Accepted eventual local fallback during Redis partition events to prevent false-positive request drops." class="view-case-btn inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline">
+                <span>View Case Study</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-category="architecture integrations" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6 hover:border-dark-outline transition-colors duration-state-change ease-state-change shadow-sm">
+            <header class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary">INTEGRATIONS</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">1.8B events/day</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Real-Time Telemetry &amp; Log Ingestion Engine</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                <strong class="font-semibold text-dark-on-surface">Problem:</strong> Legacy Elasticsearch clusters struggled with cardinality spikes and delayed incident alerting by 9+ minutes.
+              </p>
+            </header>
+            <div class="flex flex-col gap-4">
+              <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Architecture:</strong> Built a batching OpenTelemetry collector pipeline writing compressed Parquet blocks into ClickHouse, cutting storage cost by 62%.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">ClickHouse</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Kafka</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">OpenTelemetry</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Kubernetes</span>
+              </div>
+            </div>
+            <footer class="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="https://github.com/eslam-mohamed/telemetry-ingest" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="https://demo.eslammohamed.dev/telemetry" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <span>Live Demo</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">deployed_code</span>
+                </a>
+              </div>
+              <button type="button" data-case-title="Real-Time Telemetry &amp; Log Ingestion Engine" data-case-metric="1.8B events/day · -62% storage cost" data-case-problem="High-cardinality trace labels caused Elasticsearch JVM heap exhaustion and 9-minute alerting lag." data-case-solution="Migrated ingestion to Kafka + Go OpenTelemetry batch workers flushing columnar blocks into ClickHouse." data-case-tradeoffs="Replaced full-text Lucene indexing with bloom-filter skip indexes optimized for structured trace queries." class="view-case-btn inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline">
+                <span>View Case Study</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-category="apis integrations" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card h-full bg-dark-surface-container border border-dark-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6 hover:border-dark-outline transition-colors duration-state-change ease-state-change shadow-sm">
+            <header class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-dark-primary">DATABASE TOOLING</span>
+                <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">0s lock downtime</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Zero-Downtime Schema Migration Orchestrator</h2>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                <strong class="font-semibold text-dark-on-surface">Problem:</strong> Altering 400M-row PostgreSQL tables acquired `ACCESS EXCLUSIVE` locks that stalled production writes.
+              </p>
+            </header>
+            <div class="flex flex-col gap-4">
+              <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Architecture:</strong> Automated expand-contract migrations in Python with lock-timeout retries, throttled chunk backfills, and CI pre-flight checks.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">PostgreSQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">Terraform</span>
+              </div>
+            </div>
+            <footer class="pt-4 border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-4">
+                <a href="https://github.com/eslam-mohamed/pg-expand" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+                  <span>GitHub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <button type="button" data-case-title="Zero-Downtime Schema Migration Orchestrator" data-case-metric="0s lock downtime · 400M+ rows" data-case-problem="Schema alterations blocked concurrent OLTP transactions on high-volume PostgreSQL tables." data-case-solution="Built an expand-contract CLI in Python that enforces lock_timeout=2s, dual-write triggers, and replication-lag-aware backfills." data-case-tradeoffs="Requires two-phase deploy discipline in CI/CD in exchange for guaranteed zero-downtime rollouts." class="view-case-btn inline-flex items-center gap-1.5 font-label text-label-lg text-dark-primary hover:underline">
+                <span>View Case Study</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl py-8 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-dark-on-surface-variant">© 2026 Eslam Mohamed. Backend Software Engineer.</p>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="../portfolio-desktop/PortfolioDesktop.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Home</a>
+          <a href="../projects-desktop/ProjectsDesktop.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Projects</a>
+          <a href="../experience-desktop/ExperienceDesktop.html" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Experience &amp; Certifications</a>
+          <a href="../portfolio-desktop/PortfolioDesktop.html#recommendations" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Recommendations</a>
+          <a href="../portfolio-desktop/PortfolioDesktop.html#contact" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Case Study Detail Modal -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="case-study-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="case-modal-title" class="w-full max-w-2xl rounded-xl bg-dark-surface-container border border-dark-outline-variant p-6 shadow-xl backdrop:bg-dark-scrim/60 m-auto">
+    <header class="flex items-start justify-between gap-4 pb-4 border-b border-dark-outline-variant">
+      <div>
+        <span id="case-modal-metric" class="font-mono text-mono-sm text-dark-primary tabular-nums"></span>
+        <h2 id="case-modal-title" class="font-headline text-headline-md text-dark-on-surface mt-1" data-design-text-token="headline-md">Case Study</h2>
+      </div>
+      <button id="close-case-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="py-5 flex flex-col gap-5">
+      <div>
+        <h3 class="font-title text-title-md text-dark-on-surface mb-1">Problem Statement</h3>
+        <p id="case-modal-problem" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+      </div>
+      <div>
+        <h3 class="font-title text-title-md text-dark-on-surface mb-1">Architecture &amp; Implementation</h3>
+        <p id="case-modal-solution" class="font-body text-body-md text-dark-on-surface-variant text-pretty"></p>
+      </div>
+      <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-4">
+        <h3 class="font-title text-title-md text-dark-on-surface mb-1">Key Trade-Offs</h3>
+        <p id="case-modal-tradeoffs" class="font-body text-body-sm text-dark-on-surface-variant text-pretty"></p>
+      </div>
+    </div>
+
+    <footer class="pt-4 border-t border-dark-outline-variant flex items-center justify-end gap-3">
+      <button id="done-case-modal-btn" type="button" class="px-5 py-2 rounded-lg bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-dark-primary-container">Close</button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var pills = document.querySelectorAll('.filter-pill');
+      var cards = document.querySelectorAll('.project-card');
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          pills.forEach(function (p) {
+            p.className = 'filter-pill px-4 py-2 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          });
+          pill.className = 'filter-pill px-4 py-2 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+
+          cards.forEach(function (card) {
+            var cats = card.getAttribute('data-category') || '';
+            if (filter === 'all' || cats.indexOf(filter) !== -1) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var modal = document.getElementById('case-study-modal');
+      var closeBtn = document.getElementById('close-case-modal-btn');
+      var doneBtn = document.getElementById('done-case-modal-btn');
+      document.querySelectorAll('.view-case-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('case-modal-title').textContent = btn.getAttribute('data-case-title');
+          document.getElementById('case-modal-metric').textContent = btn.getAttribute('data-case-metric');
+          document.getElementById('case-modal-problem').textContent = btn.getAttribute('data-case-problem');
+          document.getElementById('case-modal-solution').textContent = btn.getAttribute('data-case-solution');
+          document.getElementById('case-modal-tradeoffs').textContent = btn.getAttribute('data-case-tradeoffs');
+          if (modal && typeof modal.showModal === 'function') modal.showModal();
+        });
+      });
+      [closeBtn, doneBtn].forEach(function (b) {
+        if (b && modal) b.addEventListener('click', function () { modal.close(); });
+      });
+    })();
+  </script>
+
+
+</body></html>
