@@ -10,7 +10,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
   rabbitmq:
     image: rabbitmq:3-management-alpine
     ports:
@@ -49,7 +55,8 @@ services:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
-
+      redis:
+        condition: service_healthy
   celery_worker:
     build: ./backend
     entrypoint: []

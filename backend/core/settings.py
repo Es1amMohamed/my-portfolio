@@ -41,6 +41,8 @@ INSTALLED_APPS = [
 
     "rest_framework",
     "contacts",
+    "main_profile",
+    "projects"
 ]
 
 MIDDLEWARE = [
@@ -98,6 +100,19 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+NUM_PROXIES = env.int("NUM_PROXIES", default=0)
+
+REST_FRAMEWORK = {
+    "DEFAULT_THROTTLE_CLASSES": [
+        "core.throttles.ReadWriteAnonThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon_read": "60/minute",     
+        "anon_write": "20/minute",    
+        "contact_email": "3/hour",
+    },
+    "EXCEPTION_HANDLER": "core.exceptions.custom_exception_handler",
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
@@ -138,3 +153,13 @@ CELERY_BROKER_URL = env("CELERY_BROKER_URL")
 CELERY_RESULT_BACKEND = env("CELERY_RESULT_BACKEND", default="rpc://")
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
+
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": env("REDIS_URL"),
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        }
+    }
+}
