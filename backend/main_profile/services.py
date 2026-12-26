@@ -1,5 +1,3 @@
-# contacts/services.py
-from core.exceptions import ApplicationError
 from .repositories import ProfileRepository
 
 
@@ -7,6 +5,10 @@ class ProfileService:
     def __init__(self):
         self.repo = ProfileRepository()
 
-    def get_profile_info(self):
-        profile = self.repo.get_profile()
+    def profile_service(self):
+        profile = self.repo.profile_repo()
         return profile
+
+    def about_service(self):
+        about = self.repo.about_repo()
+        return about

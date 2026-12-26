@@ -21,3 +21,74 @@ class Profile(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.role_suffix})"
+
+
+
+class AboutSection(models.Model):
+    heading = models.CharField(
+        max_length=200,
+        default="About & Engineering Approach",
+    )
+    summary_primary = models.TextField()
+    summary_secondary = models.TextField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "About Section"
+        verbose_name_plural = "About Section"
+
+    def __str__(self) -> str:
+        return self.heading
+
+
+class EngineeringPrinciple(models.Model):
+    about = models.ForeignKey(
+        AboutSection,
+        on_delete=models.CASCADE,
+        related_name="principles",
+    )
+    icon = models.CharField(max_length=64)
+    title = models.CharField(max_length=120)
+    description = models.TextField()
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class SkillGroup(models.Model):
+    about = models.ForeignKey(
+        AboutSection,
+        on_delete=models.CASCADE,
+        related_name="skill_groups",
+    )
+    slug = models.SlugField(max_length=64, unique=True)  
+    icon = models.CharField(max_length=64)  
+    title = models.CharField(max_length=120)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class Skill(models.Model):
+    group = models.ForeignKey(
+        SkillGroup,
+        on_delete=models.CASCADE,
+        related_name="skills",
+    )
+    name = models.CharField(max_length=80)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        unique_together = ("group", "name")
+
+    def __str__(self) -> str:
+        return f"{self.group.slug}: {self.name}"

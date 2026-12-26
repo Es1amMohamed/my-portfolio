@@ -12,6 +12,7 @@ import {
   ProjectItem,
   SKILL_GROUPS,
 } from '../data/portfolioData';
+import { getAbout, AboutSectionData } from '../services/aboutApi';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, hash?: string) => void;
@@ -21,6 +22,13 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePageProps) {
   const [profile, setProfile] = useState(staticProfile);
+  const [about, setAbout] = useState<AboutSectionData>({
+    heading: 'About & Engineering Approach',
+    summaryPrimary: ENGINEERING_PRINCIPLES.find(p => p.title === 'Correctness Under Load')?.description || '',
+    summarySecondary: ENGINEERING_PRINCIPLES.find(p => p.title === 'Observability-First')?.description || '',
+    principles: ENGINEERING_PRINCIPLES,
+    skillGroups: SKILL_GROUPS
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -45,7 +53,19 @@ export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePa
       }
     };
 
+    const fetchAbout = async () => {
+      try {
+        const apiAbout = await getAbout();
+        if (apiAbout) {
+          setAbout(apiAbout);
+        }
+      } catch (err) {
+        console.error('Failed to fetch about section:', err);
+      }
+    };
+
     fetchProfile();
+    fetchAbout();
   }, []);
 
   if (loading) {
@@ -236,16 +256,13 @@ rel="noopener noreferrer"
               About &amp; Engineering Approach
             </h2>
             <p className="font-body text-body-md text-dark-on-surface-variant text-pretty">
-              Over the past six years, I have designed and operated backend platforms handling
-              financial settlements, multi-tenant rate limiting, and high-volume telemetry ingestion.
+              {about.summaryPrimary}
             </p>
             <p className="hidden md:block font-body text-body-md text-dark-on-surface-variant text-pretty">
-              My problem-solving approach starts with failure modes: defining strict data-integrity
-              invariants, instrumenting OpenTelemetry traces before optimizing, and choosing boring,
-              predictable storage primitives over unnecessary complexity.
+              {about.summarySecondary}
             </p>
             <div className="hidden md:flex pt-gutter-sm flex-col gap-3">
-              {ENGINEERING_PRINCIPLES.map((item) => (
+              {about.principles.map((item) => (
                 <div key={item.title} className="flex items-start gap-3">
                   <span
                     className="material-symbols-outlined text-[20px] text-dark-primary mt-0.5"
@@ -265,7 +282,7 @@ rel="noopener noreferrer"
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-gutter-lg">
-            {SKILL_GROUPS.map((group) => (
+            {about.skillGroups.map((group) => (
               <div
                 key={group.id}
                 className="bg-dark-surface-container border border-dark-outline-variant rounded-xl p-5 md:p-6 flex flex-col gap-3 md:gap-gutter-md"
