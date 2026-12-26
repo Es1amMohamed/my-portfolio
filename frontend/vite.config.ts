@@ -39,6 +39,13 @@ export default defineConfig(() => {
       hmr: process.env.DISABLE_HMR !== 'true',
       // File watching configuration
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+proxy: {
+  '/api': {
+    target: 'http://web:8000',
+    changeOrigin: true,
+    secure: false,
+  },
+},
     },
   };
 });

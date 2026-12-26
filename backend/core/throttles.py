@@ -1,8 +1,13 @@
-# core/throttles.py
 from rest_framework.throttling import AnonRateThrottle
 
 
 class ReadWriteAnonThrottle(AnonRateThrottle):
+
+    def __init__(self):
+        
+        self.rate = None
+        self.num_requests = None
+        self.duration = None
 
     def get_cache_key(self, request, view):
         
@@ -13,7 +18,7 @@ class ReadWriteAnonThrottle(AnonRateThrottle):
 
         self.rate = self.get_rate()
         self.num_requests, self.duration = self.parse_rate(self.rate)
-        return super().get_cache_key(request, view)
+        return super().allow_request(request, view)
 
 
 class ContactEmailThrottle(AnonRateThrottle):

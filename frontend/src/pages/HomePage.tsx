@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { getProfile } from '../services/profileApi';
 import {
   CERTIFICATIONS,
   ENGINEERING_PRINCIPLES,
   EXPERIENCE_ROLES,
   HERO_METRICS,
   INITIAL_RECOMMENDATIONS,
-  PROFILE,
+  PROFILE as staticProfile,
   PROJECTS,
   PageRoute,
   ProjectItem,
@@ -19,12 +20,50 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePageProps) {
+  const [profile, setProfile] = useState(staticProfile);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [inquiryType, setInquiryType] = useState('Project');
   const [contactMessage, setContactMessage] = useState('');
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const apiProfile = await getProfile();
+        if (apiProfile) {
+          setProfile(apiProfile);
+        }
+      } catch (err) {
+        setError('Failed to fetch profile data');
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-dark-surface-container-low">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-dark-primary"></div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="text-center py-10 bg-dark-surface-container-low">
+        <p className="text-dark-on-surface-variant">{error}</p>
+        <p className="text-dark-on-surface-variant">Using static profile data</p>
+      </div>
+    );
+  }
 
   const featuredProjects = PROJECTS.filter((p) => p.featuredOnHome);
   const primaryRole = EXPERIENCE_ROLES[0];
@@ -67,20 +106,20 @@ export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePa
             <div className="inline-flex items-center gap-2 md:gap-gutter-sm w-fit px-3 py-1 rounded-full bg-dark-success-container text-dark-on-success-container">
               <span className="w-2 h-2 rounded-full bg-dark-success" aria-hidden="true" />
               <span className="font-mono text-mono-sm hidden sm:inline">
-                {PROFILE.availabilityDesktop}
+                {profile.availabilityDesktop}
               </span>
               <span className="font-mono text-mono-sm sm:hidden">
-                {PROFILE.availabilityMobile}
+                {profile.availabilityMobile}
               </span>
             </div>
 
             <h1 className="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
-              {PROFILE.heroTitle}
+              {profile.heroTitle}
             </h1>
 
             <p className="font-body text-body-md md:text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
-              I&apos;m <strong className="font-semibold text-dark-on-surface">{PROFILE.name}</strong>,{' '}
-              {PROFILE.heroSubtitle}
+              I&apos;m <strong className="font-semibold text-dark-on-surface">{profile.name}</strong>,{' '}
+              {profile.heroSubtitle}
             </p>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 md:gap-gutter-md pt-gutter-xs">
@@ -112,7 +151,7 @@ export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePa
 
             <div className="flex flex-wrap items-center gap-gutter-md md:gap-gutter-lg pt-3 md:pt-gutter-sm border-t border-dark-outline-variant">
               <a
-                href={PROFILE.githubUrl}
+                href={profile.githubUrl}
                 target="_blank"
 rel="noopener noreferrer"
                 rel="noreferrer"
@@ -124,7 +163,7 @@ rel="noopener noreferrer"
                 <span>GitHub</span>
               </a>
               <a
-                href={PROFILE.linkedinUrl}
+                href={profile.linkedinUrl}
                 target="_blank"
 rel="noopener noreferrer"
                 rel="noreferrer"
@@ -136,13 +175,13 @@ rel="noopener noreferrer"
                 <span>LinkedIn</span>
               </a>
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={`mailto:${profile.email}`}
                 className="inline-flex items-center gap-1.5 md:gap-2 font-mono text-mono-sm md:text-mono-md text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change ease-state-change"
               >
                 <span className="material-symbols-outlined text-[16px] md:text-[18px]" aria-hidden="true">
                   mail
                 </span>
-                <span>{PROFILE.email}</span>
+                <span>{profile.email}</span>
               </a>
             </div>
           </div>
@@ -181,7 +220,7 @@ rel="noopener noreferrer"
                   CORE FOCUS
                 </span>
                 <p className="font-body text-body-sm text-dark-on-surface-variant text-pretty">
-                  {PROFILE.coreFocus}
+                  {profile.coreFocus}
                 </p>
               </div>
             </aside>
@@ -511,10 +550,10 @@ rel="noopener noreferrer"
               </span>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <a
-                  href={`mailto:${PROFILE.email}`}
+                  href={`mailto:${profile.email}`}
                   className="font-mono text-mono-sm md:text-mono-md text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change ease-state-change"
                 >
-                  {PROFILE.email}
+                  {profile.email}
                 </a>
                 <button
                   type="button"
@@ -536,7 +575,7 @@ rel="noopener noreferrer"
               </span>
               <div className="flex flex-wrap items-center gap-4">
                 <a
-                  href={PROFILE.githubUrl}
+                  href={profile.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container font-label text-label-lg text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change"
@@ -547,7 +586,7 @@ rel="noopener noreferrer"
                   <span>GitHub</span>
                 </a>
                 <a
-                  href={PROFILE.linkedinUrl}
+                  href={profile.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dark-outline-variant bg-dark-surface-container font-label text-label-lg text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change ease-state-change"

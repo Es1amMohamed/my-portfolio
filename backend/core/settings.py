@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    "corsheaders",
     "rest_framework",
     "contacts",
     "main_profile",
@@ -46,6 +47,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -102,7 +104,22 @@ AUTH_PASSWORD_VALIDATORS = [
 
 NUM_PROXIES = env.int("NUM_PROXIES", default=0)
 
+DEFAULT_RENDERER_CLASSES = [
+    "djangorestframework_camel_case.render.CamelCaseJSONRenderer",
+]
+
+if DEBUG:
+    DEFAULT_RENDERER_CLASSES.append(
+        "djangorestframework_camel_case.render.CamelCaseBrowsableAPIRenderer"
+    )
+
 REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": DEFAULT_RENDERER_CLASSES,
+    "DEFAULT_PARSER_CLASSES": (
+        "djangorestframework_camel_case.parser.CamelCaseFormParser",
+        "djangorestframework_camel_case.parser.CamelCaseMultiPartParser",
+        "djangorestframework_camel_case.parser.CamelCaseJSONParser",
+    ),
     "DEFAULT_THROTTLE_CLASSES": [
         "core.throttles.ReadWriteAnonThrottle",
     ],
@@ -113,6 +130,7 @@ REST_FRAMEWORK = {
     },
     "EXCEPTION_HANDLER": "core.exceptions.custom_exception_handler",
 }
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
@@ -163,3 +181,8 @@ CACHES = {
         }
     }
 }
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
