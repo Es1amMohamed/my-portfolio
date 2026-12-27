@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { getProfile } from '../services/profileApi';
 import {
   CERTIFICATIONS,
@@ -13,7 +13,7 @@ import {
   SKILL_GROUPS,
 } from '../data/portfolioData';
 import { getAbout, AboutSectionData } from '../services/aboutApi';
-
+import { sendContactMessage, ContactApiError, ContactFieldErrors } from '../services/contactApi';
 interface HomePageProps {
   onNavigate: (route: PageRoute, hash?: string) => void;
   onOpenCaseStudy: (project: ProjectItem) => void;
@@ -32,12 +32,16 @@ export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePa
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
+  const [contactFieldErrors, setContactFieldErrors] = useState<ContactFieldErrors>({});
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [inquiryType, setInquiryType] = useState('Project');
   const [contactMessage, setContactMessage] = useState('');
 
+  const timeoutRef = useRef<NodeJS.Timeout>();
   useEffect(() => {
     const fetchProfile = async () => {
       try {
@@ -89,17 +93,59 @@ export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePa
   const primaryRole = EXPERIENCE_ROLES[0];
   const highlightCerts = CERTIFICATIONS.slice(0, 2);
 
-  const handleCopyEmail = () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(PROFILE.email).catch(() => {});
+
+
+  const handleCopyEmail = async () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
     }
-    setCopiedEmail(true);
-    window.setTimeout(() => setCopiedEmail(false), 1800);
+
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      timeoutRef.current = setTimeout(() => setCopiedEmail(false), 2000);
+    } catch (err) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.value = profile.email;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        setCopiedEmail(true);
+        timeoutRef.current = setTimeout(() => setCopiedEmail(false), 2000);
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setContactSubmitted(true);
+    setIsSubmitting(true);
+    setContactError(null);
+
+    try {
+      await sendContactMessage({
+        sender_name: contactName.trim(),
+        sender_email: contactEmail.trim(),
+        subject: inquiryType,
+        message: contactMessage.trim(),
+      });
+
+      setContactSubmitted(true);
+      setContactError(null);
+    } catch (error) {
+      if (error instanceof ContactApiError) {
+          setContactError(error.message);
+          setContactFieldErrors(error.fieldErrors);
+        } else {
+          setContactError(error instanceof Error ? error.message : 'Failed to send message.');
+        }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleContactReset = () => {
@@ -108,6 +154,7 @@ export function HomePage({ onNavigate, onOpenCaseStudy, onOpenRecModal }: HomePa
     setInquiryType('Project');
     setContactMessage('');
     setContactSubmitted(false);
+    setContactError(null);
   };
 
   const scrollToSection = (id: string) => {
@@ -576,7 +623,7 @@ rel="noopener noreferrer"
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change ease-state-change shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-dark-outline transition-colors duration-state-change ease-state-change shrink-0 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
                     {copiedEmail ? 'check' : 'content_copy'}
@@ -631,8 +678,21 @@ rel="noopener noreferrer"
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder="Your full name"
-                        className="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                        aria-invalid={Boolean(contactFieldErrors.sender_name?.[0])}
+                        className={`w-full rounded-lg border bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus:ring-1 ${
+                          contactFieldErrors.sender_name?.[0]
+                            ? 'border-red-500/60 focus:border-red-400 focus:ring-red-400/50'
+                            : 'border-dark-surface-container-highest focus:border-dark-primary focus:ring-dark-primary'
+                        }`}
                       />
+                      {contactFieldErrors.sender_name?.[0] && (
+                        <p className="inline-flex items-center gap-1.5 mt-0.5 text-body-sm text-red-400">
+                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                            error
+                          </span>
+                          <span>{contactFieldErrors.sender_name[0]}</span>
+                        </p>
+                      )}
                     </label>
 
                     <label className="flex flex-col gap-1.5 w-full">
@@ -652,9 +712,22 @@ rel="noopener noreferrer"
                           onChange={(e) => setContactEmail(e.target.value)}
                           placeholder="you@company.com"
                           inputMode="email"
-                          className="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                          aria-invalid={Boolean(contactFieldErrors.sender_email?.[0])}
+                          className={`w-full rounded-lg border bg-dark-surface-container-low pl-10 pr-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus:ring-1 ${
+                            contactFieldErrors.sender_email?.[0]
+                              ? 'border-red-500/60 focus:border-red-400 focus:ring-red-400/50'
+                              : 'border-dark-surface-container-highest focus:border-dark-primary focus:ring-dark-primary'
+                          }`}
                         />
                       </div>
+                      {contactFieldErrors.sender_email?.[0] && (
+                        <p className="inline-flex items-center gap-1.5 mt-0.5 text-body-sm text-red-400">
+                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                            error
+                          </span>
+                          <span>{contactFieldErrors.sender_email[0]}</span>
+                        </p>
+                      )}
                     </label>
                   </div>
 
@@ -666,12 +739,25 @@ rel="noopener noreferrer"
                       name="inquiryType"
                       value={inquiryType}
                       onChange={(e) => setInquiryType(e.target.value)}
-                      className="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                      aria-invalid={Boolean(contactFieldErrors.subject?.[0])}
+                      className={`w-full rounded-lg border bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface focus:outline-none focus:ring-1 ${
+                        contactFieldErrors.subject?.[0]
+                          ? 'border-red-500/60 focus:border-red-400 focus:ring-red-400/50'
+                          : 'border-dark-surface-container-highest focus:border-dark-primary focus:ring-dark-primary'
+                      }`}
                     >
                       <option value="Project">Project</option>
                       <option value="Job Opportunity">Job Opportunity</option>
                       <option value="General Question">General Question</option>
                     </select>
+                    {contactFieldErrors.subject?.[0] && (
+                      <p className="inline-flex items-center gap-1.5 mt-0.5 text-body-sm text-red-400">
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          error
+                        </span>
+                        <span>{contactFieldErrors.subject[0]}</span>
+                      </p>
+                    )}
                   </label>
 
                   <label className="flex flex-col gap-1.5 w-full">
@@ -683,9 +769,37 @@ rel="noopener noreferrer"
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
                       placeholder="Share context, timeline, or technical details..."
-                      className="w-full rounded-lg border border-dark-surface-container-highest bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                      aria-invalid={Boolean(contactFieldErrors.message?.[0])}
+                      className={`w-full rounded-lg border bg-dark-surface-container-low px-3.5 py-2.5 font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:outline-none focus:ring-1 ${
+                        contactFieldErrors.message?.[0]
+                          ? 'border-red-500/60 focus:border-red-400 focus:ring-red-400/50'
+                          : 'border-dark-surface-container-highest focus:border-dark-primary focus:ring-dark-primary'
+                      }`}
                     />
+                    {contactFieldErrors.message?.[0] && (
+                      <p className="inline-flex items-center gap-1.5 mt-0.5 text-body-sm text-red-400">
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          error
+                        </span>
+                        <span>{contactFieldErrors.message[0]}</span>
+                      </p>
+                    )}
                   </label>
+
+                  {contactError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-body-sm text-red-300"
+                    >
+                      <span
+                        className="material-symbols-outlined text-[18px] shrink-0 text-red-400 mt-0.5"
+                        aria-hidden="true"
+                      >
+                        error
+                      </span>
+                      <span>{contactError}</span>
+                    </div>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                     <span className="font-body text-body-sm text-dark-on-surface-variant">
@@ -693,9 +807,12 @@ rel="noopener noreferrer"
                     </span>
                     <button
                       type="submit"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+                      disabled={isSubmitting}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 md:py-2.5 rounded-lg bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      <span className="font-label text-label-lg">Send Message</span>
+                      <span className="font-label text-label-lg">
+                        {isSubmitting ? 'Sending...' : 'Send Message'}
+                      </span>
                       <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                         send
                       </span>

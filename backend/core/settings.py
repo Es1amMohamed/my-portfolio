@@ -156,15 +156,18 @@ STATIC_URL = 'static/'
 MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-        "HOST": env("EMAIL_HOST", default="mailpit"),
-        "PORT": env.int("EMAIL_PORT", default=1025),
-        "USE_TLS": env.bool("EMAIL_USE_TLS", default=False),
-        "USERNAME": env("EMAIL_HOST_USER", default=""),
-        "PASSWORD": env("EMAIL_HOST_PASSWORD", default=""),
+        "OPTIONS": {
+            "host": env("EMAIL_HOST", default="mailpit"),
+            "port": env.int("EMAIL_PORT", default=1025),
+            "use_tls": env.bool("EMAIL_USE_TLS", default=False),
+            "username": env("EMAIL_HOST_USER", default=""),
+            "password": env("EMAIL_HOST_PASSWORD", default=""),
+        },
     }
 }
 
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="hello@myportfolio.com")
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@portfolio.local")
+PORTFOLIO_OWNER_EMAIL = env("PORTFOLIO_OWNER_EMAIL", default="eslam@portfolio.local")
 
 # Celery Configuration
 CELERY_BROKER_URL = env("CELERY_BROKER_URL")
